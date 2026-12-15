@@ -28,5 +28,26 @@ model_name = st.selectbox(
 
 st.write("Selected Model:", model_name)
 
+
 if st.button("Run Forecast"):
-    st.success(model_name + " model selected successfully!")
+
+    if model_name == "ARIMA":
+
+        train = df['Passengers'][:-12]
+        test = df['Passengers'][-12:]
+
+        model = ARIMA(train, order=(2, 1, 2))
+        model_fit = model.fit()
+
+        forecast = model_fit.forecast(steps=12)
+
+        st.subheader("ARIMA Forecast")
+        st.line_chart(pd.DataFrame({
+            "Actual": test,
+            "Forecast": forecast
+        }))
+
+    else:
+        st.info("This model will be connected in the next step.")
+
+from statsmodels.tsa.arima.model import ARIMA
